@@ -107,6 +107,8 @@ final class LiteMarkQuickLookProvider: QLPreviewProvider, QLPreviewingController
 
         working = escapeHTML(working)
 
+        // 过滤危险伪协议链接与图片
+        working = sanitizeDangerousSchemes(working)
         // 图片 ![alt](url)
         working = replaceRegex(working, pattern: #"!\[([^\]]*)\]\(([^)\s]+)\)"#, template: "<img src=\"$2\" alt=\"$1\" style=\"max-width:100%\">")
         // 链接 [text](url)
@@ -123,8 +125,12 @@ final class LiteMarkQuickLookProvider: QLPreviewProvider, QLPreviewingController
         return working
     }
 
+    private func sanitizeDangerousSchemes(_ input: String) -> String {
+        replaceRegex(input, pattern: #"\(\s*(javascript|vbscript|data:text/html)\s*:[^)]*\)"#, template: "(#)")
+    }
+
     private func replaceRegex(_ input: String, pattern: String, template: String) -> String {
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return input }
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return input }
         return regex.stringByReplacingMatches(in: input, range: NSRange(location: 0, length: (input as NSString).length), withTemplate: template)
     }
 
