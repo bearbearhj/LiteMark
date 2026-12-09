@@ -36,6 +36,10 @@ chmod +x build_app.sh
 ```
 编译脚本会自动构建主程序与 Quick Look 扩展，并将 `LiteMark.app` 安装至 `/Applications/LiteMark.app` 同时刷新系统扩展注册。
 
+### 致谢与自由软件协议
+- **致谢**：本项目在界面美学、半透明毛玻璃质感以及单文档多窗口交互设计上深受开源纯文本编辑器 **[CotEditor](https://coteditor.com/)** 的启发，谨向 CotEditor 项目及其所有开发者与贡献者致以诚挚感谢！
+- **版权协议**：LiteMark 是自由软件，基于 [MIT License](LICENSE) 开源发布，你可以自由使用、修改和分发本软件。
+
 ---
 
 ## English Introduction
@@ -66,3 +70,7 @@ chmod +x build_app.sh
 ./build_app.sh
 ```
 This builds both `LiteMark.app` and `LiteMarkQuickLook.appex`, installs to `/Applications/LiteMark.app`, and registers the Quick Look extension automatically.
+
+### Acknowledgments & License
+- **Acknowledgments**: LiteMark is deeply inspired by **[CotEditor](https://coteditor.com/)**, especially its clean translucent vibrancy aesthetic and single-document multi-window workflow. Sincere thanks to the CotEditor project, its creators, and all contributors.
+- **License**: LiteMark is free software released under the [MIT License](LICENSE). You are free to use, modify, and distribute this software.
