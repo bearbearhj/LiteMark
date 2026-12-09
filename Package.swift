@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "LiteMark",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v14)
     ],
