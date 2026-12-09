@@ -13,6 +13,18 @@ enum FileSyntaxType: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    var displayName: String {
+        switch self {
+        case .markdown: return L10n.tr("syntax.markdown")
+        case .plainText: return L10n.tr("syntax.plainText")
+        case .rtf: return L10n.tr("syntax.rtf")
+        case .ini: return L10n.tr("syntax.ini")
+        case .html: return L10n.tr("syntax.html")
+        case .json: return L10n.tr("syntax.json")
+        case .code: return L10n.tr("syntax.code")
+        }
+    }
+
     var badgeText: String {
         switch self {
         case .markdown: return "Markdown"
@@ -57,11 +69,19 @@ enum FileSyntaxType: String, CaseIterable, Identifiable {
 
 /// 编辑器视图模式
 enum EditorViewMode: String, CaseIterable, Identifiable {
-    case editorOnly = "仅编辑"
-    case split = "分栏预览"
-    case previewOnly = "仅预览"
+    case editorOnly
+    case split
+    case previewOnly
 
     var id: String { rawValue }
+
+    var localizedTitle: String {
+        switch self {
+        case .editorOnly: return L10n.tr("viewMode.editorOnly")
+        case .split: return L10n.tr("viewMode.split")
+        case .previewOnly: return L10n.tr("viewMode.previewOnly")
+        }
+    }
 
     var systemImage: String {
         switch self {
@@ -132,7 +152,7 @@ final class DocumentState: ObservableObject, Identifiable {
     @Published var cursorLine: Int = 1
     @Published var cursorColumn: Int = 1
     @Published var encodingName: String = "UTF-8"
-    @Published var windowTitle: String = "未命名.md"
+    @Published var windowTitle: String = L10n.tr("doc.untitled.md")
     @Published var rtfPreviewHTML: String?
 
     var onTitleChanged: ((String, Bool) -> Void)?
@@ -151,7 +171,7 @@ final class DocumentState: ObservableObject, Identifiable {
         if let url = fileURL {
             windowTitle = url.lastPathComponent
         } else {
-            windowTitle = syntaxType == .markdown ? "未命名.md" : "未命名.txt"
+            windowTitle = syntaxType == .markdown ? L10n.tr("doc.untitled.md") : L10n.tr("doc.untitled.txt")
         }
         onTitleChanged?(windowTitle, isDirty)
     }
@@ -217,7 +237,7 @@ final class DocumentState: ObservableObject, Identifiable {
         if let latin1 = String(data: data, encoding: .isoLatin1) {
             return (latin1, "ISO-8859-1", nil)
         }
-        throw NSError(domain: "LiteMark", code: 1001, userInfo: [NSLocalizedDescriptionKey: "无法识别该文件的文本编码，可能不是纯文本文件。"])
+        throw NSError(domain: "LiteMark", code: 1001, userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.unrecognizedEncoding")])
     }
 
     /// 保存到磁盘（若原文件为 RTF 则保持 RTF 格式写回，否则写入 UTF-8）
