@@ -3,16 +3,29 @@ import WebKit
 
 /// 另存为支持的文档格式
 enum ExportDocumentFormat: String, CaseIterable, Identifiable {
-    case markdown = "Markdown (.md)"
-    case plainText = "纯文本 (.txt)"
-    case html = "HTML 网页 (.html)"
-    case pdf = "PDF 文档 (.pdf)"
-    case rtf = "RTF 富文本 (.rtf)"
-    case ini = "配置文件 (.ini)"
-    case json = "JSON (.json)"
-    case yaml = "YAML (.yaml)"
+    case markdown
+    case plainText
+    case html
+    case pdf
+    case rtf
+    case ini
+    case json
+    case yaml
 
     var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .markdown: return L10n.tr("fmt.markdown")
+        case .plainText: return L10n.tr("fmt.plainText")
+        case .html: return L10n.tr("fmt.html")
+        case .pdf: return L10n.tr("fmt.pdf")
+        case .rtf: return L10n.tr("fmt.rtf")
+        case .ini: return L10n.tr("fmt.ini")
+        case .json: return L10n.tr("fmt.json")
+        case .yaml: return L10n.tr("fmt.yaml")
+        }
+    }
 
     var fileExtension: String {
         switch self {
@@ -155,7 +168,7 @@ private final class ExportJob: NSObject, WKNavigationDelegate {
         }
 
         guard let templateURL = Bundle.module.url(forResource: "markdown_renderer", withExtension: "html") else {
-            finish(.failure(NSError(domain: "LiteMark", code: 2001, userInfo: [NSLocalizedDescriptionKey: "找不到内置渲染模板"])))
+            finish(.failure(NSError(domain: "LiteMark", code: 2001, userInfo: [NSLocalizedDescriptionKey: L10n.tr("export.templateMissing")])))
             return
         }
         wv.loadFileURL(templateURL, allowingReadAccessTo: templateURL.deletingLastPathComponent())
@@ -180,7 +193,7 @@ private final class ExportJob: NSObject, WKNavigationDelegate {
 
         guard let jsonData = try? JSONEncoder().encode(contentToRender),
               let jsonString = String(data: jsonData, encoding: .utf8) else {
-            finish(.failure(NSError(domain: "LiteMark", code: 2002, userInfo: [NSLocalizedDescriptionKey: "内容编码失败"])))
+            finish(.failure(NSError(domain: "LiteMark", code: 2002, userInfo: [NSLocalizedDescriptionKey: L10n.tr("export.encodeFailed")])))
             return
         }
 
@@ -227,7 +240,7 @@ private final class ExportJob: NSObject, WKNavigationDelegate {
                 return
             }
             guard let html = result as? String else {
-                self.finish(.failure(NSError(domain: "LiteMark", code: 2003, userInfo: [NSLocalizedDescriptionKey: "生成 HTML 失败"])))
+                self.finish(.failure(NSError(domain: "LiteMark", code: 2003, userInfo: [NSLocalizedDescriptionKey: L10n.tr("export.htmlFailed")])))
                 return
             }
             do {
@@ -277,7 +290,7 @@ private final class ExportJob: NSObject, WKNavigationDelegate {
         guard let provider = CGDataProvider(data: data as CFData),
               let srcDoc = CGPDFDocument(provider),
               let srcPage = srcDoc.page(at: 1) else {
-            throw NSError(domain: "LiteMark", code: 2004, userInfo: [NSLocalizedDescriptionKey: "解析矢量 PDF 数据失败"])
+            throw NSError(domain: "LiteMark", code: 2004, userInfo: [NSLocalizedDescriptionKey: L10n.tr("export.pdfParseFailed")])
         }
 
         let srcRect = srcPage.getBoxRect(.mediaBox)
@@ -294,7 +307,7 @@ private final class ExportJob: NSObject, WKNavigationDelegate {
 
         guard let consumer = CGDataConsumer(data: outData as CFMutableData),
               let ctx = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else {
-            throw NSError(domain: "LiteMark", code: 2005, userInfo: [NSLocalizedDescriptionKey: "创建目标 PDF 上下文失败"])
+            throw NSError(domain: "LiteMark", code: 2005, userInfo: [NSLocalizedDescriptionKey: L10n.tr("export.pdfContextFailed")])
         }
 
         for pageIndex in 0..<pageCount {

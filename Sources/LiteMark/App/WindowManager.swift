@@ -86,13 +86,13 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
 
         // 构建底部格式选择控件
         let accessory = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 38))
-        let label = NSTextField(labelWithString: "保存格式：")
+        let label = NSTextField(labelWithString: L10n.tr("save.formatLabel"))
         label.frame = NSRect(x: 12, y: 9, width: 72, height: 20)
         label.alignment = .right
 
         let popUp = NSPopUpButton(frame: NSRect(x: 88, y: 6, width: 216, height: 26), pullsDown: false)
         for fmt in ExportDocumentFormat.allCases {
-            popUp.addItem(withTitle: fmt.rawValue)
+            popUp.addItem(withTitle: fmt.displayName)
         }
         if let idx = ExportDocumentFormat.allCases.firstIndex(of: defaultFmt) {
             popUp.selectItem(at: idx)
@@ -184,7 +184,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         let fmt = ExportDocumentFormat.allCases[idx]
         let currentName = panel.nameFieldStringValue
         let baseName = (currentName as NSString).deletingPathExtension
-        let safeBase = baseName.isEmpty ? "未命名" : baseName
+        let safeBase = baseName.isEmpty ? L10n.tr("doc.untitled.base") : baseName
         panel.nameFieldStringValue = "\(safeBase).\(fmt.fileExtension)"
     }
 
@@ -201,12 +201,12 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         guard docState.isDirty else { return true }
 
         let alert = NSAlert()
-        alert.messageText = "是否保存对“\(docState.windowTitle)”的更改？"
-        alert.informativeText = "如果不保存，您最近的修改将会丢失。"
+        alert.messageText = L10n.tr("alert.unsaved.title", docState.windowTitle)
+        alert.informativeText = L10n.tr("alert.unsaved.message")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "保存")
-        alert.addButton(withTitle: "不保存")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L10n.tr("alert.save"))
+        alert.addButton(withTitle: L10n.tr("alert.dontSave"))
+        alert.addButton(withTitle: L10n.tr("alert.cancel"))
 
         let response = alert.runModal()
         switch response {
@@ -319,5 +319,11 @@ final class WindowManager: NSObject {
 
     var hasAnyDirtyWindow: Bool {
         controllers.contains { $0.docState.isDirty }
+    }
+
+    func refreshAllWindowTitles() {
+        for ctrl in controllers {
+            ctrl.docState.updateTitle()
+        }
     }
 }
