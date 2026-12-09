@@ -1,6 +1,6 @@
 import AppKit
 
-/// 轻量级多格式语法高亮器（参考 CotEditor 柔和配色）
+/// 轻量级多格式语法高亮器（柔和配色）
 final class SyntaxHighlighter {
     struct Theme {
         let text: NSColor
