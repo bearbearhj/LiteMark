@@ -1,0 +1,108 @@
+/* Syntax Types */
+"syntax.markdown" = "Markdown";
+"syntax.plainText" = "純文字";
+"syntax.rtf" = "RTF 富文字";
+"syntax.ini" = "INI / 設定檔";
+"syntax.html" = "HTML / SVG";
+"syntax.json" = "JSON";
+"syntax.code" = "程式碼 / 腳本";
+
+/* View Modes */
+"viewMode.editorOnly" = "僅編輯";
+"viewMode.split" = "分割預覽";
+"viewMode.previewOnly" = "僅預覽";
+
+/* Document & Errors */
+"doc.untitled.md" = "未命名.md";
+"doc.untitled.txt" = "未命名.txt";
+"doc.untitled.base" = "未命名";
+"error.unrecognizedEncoding" = "無法識別該檔案的文字編碼，可能不是純文字檔案。";
+
+/* Top Bar & Popover */
+"tooltip.syntax" = "切換目前文件語法高亮模式";
+"tooltip.open" = "開啟檔案 (⌘O)";
+"tooltip.save" = "儲存檔案 (⌘S)";
+"tooltip.settings" = "介面透明度與編輯器設定";
+
+/* Status Bar */
+"status.cursor" = "行 %d, 列 %d";
+"status.lines" = "%d 行";
+"status.chars" = "%d 字元";
+
+/* Settings Popover */
+"settings.title" = "外觀與編輯器設定";
+"settings.darkMode" = "深色模式 (Dark Mode)";
+"settings.opacity" = "視窗背景濃度";
+"settings.fontSize" = "字體大小";
+"settings.lineNumbers" = "顯示行號";
+"settings.wordWrap" = "自動換行";
+"settings.autoPair" = "括號與引號自動配對";
+"settings.statusBar" = "顯示底部狀態列";
+"settings.defaultAppsTitle" = "預設檔案關聯 & 空白鍵預覽";
+"settings.setDefaultMd" = "僅將 .md 設為預設開啟";
+"settings.setDefaultAll" = "設為所有支援格式預設開啟";
+"settings.defaultSuccess" = "已將 %d 項預設格式關聯至 LiteMark";
+"settings.defaultPartial" = "已關聯 %d 項（部分系統類型受限）";
+
+/* Save Panel & Alerts */
+"save.formatLabel" = "儲存格式：";
+"fmt.markdown" = "Markdown (.md)";
+"fmt.plainText" = "純文字 (.txt)";
+"fmt.html" = "HTML 網頁 (.html)";
+"fmt.pdf" = "PDF 文件 (.pdf)";
+"fmt.rtf" = "RTF 富文字 (.rtf)";
+"fmt.ini" = "設定檔 (.ini)";
+"fmt.json" = "JSON (.json)";
+"fmt.yaml" = "YAML (.yaml)";
+
+"alert.unsaved.title" = "是否儲存對「%@」的更改？";
+"alert.unsaved.message" = "如果不儲存，您最近的修改將會遺失。";
+"alert.save" = "儲存";
+"alert.dontSave" = "不儲存";
+"alert.cancel" = "取消";
+
+/* Menus */
+"menu.about" = "關於 LiteMark";
+"menu.hide" = "隱藏 LiteMark";
+"menu.hideOthers" = "隱藏其他";
+"menu.showAll" = "顯示全部";
+"menu.quit" = "結束 LiteMark";
+
+"menu.file" = "檔案";
+"menu.file.new" = "新增視窗";
+"menu.file.open" = "開啟…";
+"menu.file.close" = "關閉視窗";
+"menu.file.save" = "儲存";
+"menu.file.saveAs" = "另存新檔…";
+
+"menu.edit" = "編輯";
+"menu.edit.undo" = "還原";
+"menu.edit.redo" = "重做";
+"menu.edit.cut" = "剪下";
+"menu.edit.copy" = "拷貝";
+"menu.edit.paste" = "貼上";
+"menu.edit.selectAll" = "全選";
+"menu.edit.find" = "尋找…";
+
+"menu.view" = "檢視";
+"menu.view.editorOnly" = "僅編輯模式";
+"menu.view.split" = "分割預覽模式";
+"menu.view.previewOnly" = "僅預覽模式";
+"menu.view.zoomIn" = "放大字體";
+"menu.view.zoomOut" = "縮小字體";
+"menu.view.zoomReset" = "重設字體大小";
+"menu.view.toggleDark" = "切換深色/淺色外觀";
+"menu.view.language" = "介面語言 (Language)";
+"lang.system" = "跟隨系統";
+
+"menu.window" = "視窗";
+"menu.window.minimize" = "最小化";
+"menu.window.zoom" = "縮放";
+"menu.window.bringAllToFront" = "將全部視窗移至最前";
+
+/* Exporter Errors */
+"export.templateMissing" = "找不到內建渲染範本";
+"export.encodeFailed" = "內容編碼失敗";
+"export.htmlFailed" = "產生 HTML 失敗";
+"export.pdfParseFailed" = "解析向量 PDF 資料失敗";
+"export.pdfContextFailed" = "建立目標 PDF 上下文失敗";
