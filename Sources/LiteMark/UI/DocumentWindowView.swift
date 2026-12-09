@@ -39,7 +39,7 @@ struct DocumentWindowView: View {
                 mainWorkspace
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                // CotEditor 风格底部状态栏
+                // 极简底部状态栏
                 if settings.showStatusBar {
                     Divider()
                         .opacity(settings.isDarkMode ? 0.14 : 0.1)

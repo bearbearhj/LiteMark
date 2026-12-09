@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 
-/// macOS 原生毛玻璃（Vibrancy）视图，还原 CotEditor 半透明质感
+/// macOS 原生毛玻璃（Vibrancy）视图，提供半透明质感
 struct VisualEffectView: NSViewRepresentable {
     var material: NSVisualEffectView.Material
     var blendingMode: NSVisualEffectView.BlendingMode
