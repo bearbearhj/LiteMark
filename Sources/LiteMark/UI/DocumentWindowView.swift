@@ -4,6 +4,7 @@ import SwiftUI
 struct DocumentWindowView: View {
     @ObservedObject var document: DocumentState
     @ObservedObject var settings: EditorSettings = .shared
+    @ObservedObject var l10n: L10n = .shared
 
     var onOpenDroppedFiles: (([URL]) -> Void)?
     var onSave: (() -> Void)?
@@ -62,7 +63,7 @@ struct DocumentWindowView: View {
                         }
                     } label: {
                         HStack {
-                            Text(type.rawValue)
+                            Text(type.displayName)
                             if document.syntaxType == type {
                                 Image(systemName: "checkmark")
                             }
@@ -83,17 +84,17 @@ struct DocumentWindowView: View {
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
-            .help("切换当前文档语法高亮模式")
+            .help(L10n.tr("tooltip.syntax"))
 
             Spacer()
 
-            // 视图模式切换（Markdown / HTML 支持分栏或预览）
+            // 视图模式切换（Markdown / HTML / RTF 支持分栏或预览）
             if document.syntaxType.supportsPreview {
                 Picker("", selection: $document.viewMode) {
                     ForEach(EditorViewMode.allCases) { mode in
                         Image(systemName: mode.systemImage)
                             .tag(mode)
-                            .help(mode.rawValue)
+                            .help(mode.localizedTitle)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -108,7 +109,7 @@ struct DocumentWindowView: View {
                     .font(.system(size: 12))
             }
             .buttonStyle(.borderless)
-            .help("打开文件 (⌘O)")
+            .help(L10n.tr("tooltip.open"))
 
             Button {
                 onSave?()
@@ -118,7 +119,7 @@ struct DocumentWindowView: View {
                     .foregroundColor(document.isDirty ? .accentColor : .secondary)
             }
             .buttonStyle(.borderless)
-            .help("保存文件 (⌘S)")
+            .help(L10n.tr("tooltip.save"))
 
             // 外观与编辑器设置弹窗
             Button {
@@ -128,7 +129,7 @@ struct DocumentWindowView: View {
                     .font(.system(size: 12))
             }
             .buttonStyle(.borderless)
-            .help("界面透明度与编辑器设置")
+            .help(L10n.tr("tooltip.settings"))
             .popover(isPresented: $showSettingsPopover, arrowEdge: .bottom) {
                 settingsPopover
             }
@@ -179,13 +180,13 @@ struct DocumentWindowView: View {
 
     private var statusBar: some View {
         HStack(spacing: 14) {
-            Text("行 \(document.cursorLine), 列 \(document.cursorColumn)")
+            Text(L10n.tr("status.cursor", document.cursorLine, document.cursorColumn))
             Text("·")
                 .opacity(0.4)
-            Text("\(document.lineCount) 行")
+            Text(L10n.tr("status.lines", document.lineCount))
             Text("·")
                 .opacity(0.4)
-            Text("\(document.characterCount) 字符")
+            Text(L10n.tr("status.chars", document.characterCount))
 
             Spacer()
 
@@ -210,14 +211,14 @@ struct DocumentWindowView: View {
 
     private var settingsPopover: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("外观与编辑器设置")
+            Text(L10n.tr("settings.title"))
                 .font(.headline)
 
-            Toggle("暗色模式 (Dark Mode)", isOn: $settings.isDarkMode)
+            Toggle(L10n.tr("settings.darkMode"), isOn: $settings.isDarkMode)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("窗口背景浓度")
+                    Text(L10n.tr("settings.opacity"))
                     Spacer()
                     Text("\(Int(settings.windowOpacity * 100))%")
                         .foregroundColor(.secondary)
@@ -228,7 +229,7 @@ struct DocumentWindowView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("字体大小")
+                    Text(L10n.tr("settings.fontSize"))
                     Spacer()
                     Text("\(Int(settings.fontSize)) pt")
                         .foregroundColor(.secondary)
@@ -239,30 +240,30 @@ struct DocumentWindowView: View {
 
             Divider()
 
-            Toggle("显示行号", isOn: $settings.showLineNumbers)
-            Toggle("自动换行", isOn: $settings.wordWrap)
-            Toggle("括号与引号自动配对", isOn: $settings.autoPair)
-            Toggle("显示底部状态栏", isOn: $settings.showStatusBar)
+            Toggle(L10n.tr("settings.lineNumbers"), isOn: $settings.showLineNumbers)
+            Toggle(L10n.tr("settings.wordWrap"), isOn: $settings.wordWrap)
+            Toggle(L10n.tr("settings.autoPair"), isOn: $settings.autoPair)
+            Toggle(L10n.tr("settings.statusBar"), isOn: $settings.showStatusBar)
 
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("默认文件关联 & 空格预览")
+                Text(L10n.tr("settings.defaultAppsTitle"))
                     .font(.subheadline)
                     .fontWeight(.semibold)
 
                 Button {
                     DefaultAppHelper.setLiteMarkAsDefault(for: .markdownOnly) { count, errors in
                         if errors.isEmpty {
-                            defaultAppStatus = "已将 Markdown 格式设为默认（\(count) 项）"
+                            defaultAppStatus = L10n.tr("settings.defaultSuccess", count)
                         } else {
-                            defaultAppStatus = "已关联 \(count) 项（部分系统类型受限）"
+                            defaultAppStatus = L10n.tr("settings.defaultPartial", count)
                         }
                     }
                 } label: {
                     HStack {
                         Image(systemName: "doc.richtext")
-                        Text("仅将 .md 设为默认打开")
+                        Text(L10n.tr("settings.setDefaultMd"))
                         Spacer()
                     }
                 }
@@ -272,15 +273,15 @@ struct DocumentWindowView: View {
                 Button {
                     DefaultAppHelper.setLiteMarkAsDefault(for: .allSupportedText) { count, errors in
                         if errors.isEmpty {
-                            defaultAppStatus = "已将全部支持文本格式设为默认（\(count) 项）"
+                            defaultAppStatus = L10n.tr("settings.defaultSuccess", count)
                         } else {
-                            defaultAppStatus = "已关联 \(count) 项（部分系统类型受限）"
+                            defaultAppStatus = L10n.tr("settings.defaultPartial", count)
                         }
                     }
                 } label: {
                     HStack {
                         Image(systemName: "checkmark.seal")
-                        Text("设为所有支持格式默认打开")
+                        Text(L10n.tr("settings.setDefaultAll"))
                         Spacer()
                     }
                 }
