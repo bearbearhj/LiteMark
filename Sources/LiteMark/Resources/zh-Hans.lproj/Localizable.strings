@@ -1,0 +1,108 @@
+/* Syntax Types */
+"syntax.markdown" = "Markdown";
+"syntax.plainText" = "纯文本";
+"syntax.rtf" = "RTF 富文本";
+"syntax.ini" = "INI / 配置文件";
+"syntax.html" = "HTML / SVG";
+"syntax.json" = "JSON";
+"syntax.code" = "代码 / 脚本";
+
+/* View Modes */
+"viewMode.editorOnly" = "仅编辑";
+"viewMode.split" = "分栏预览";
+"viewMode.previewOnly" = "仅预览";
+
+/* Document & Errors */
+"doc.untitled.md" = "未命名.md";
+"doc.untitled.txt" = "未命名.txt";
+"doc.untitled.base" = "未命名";
+"error.unrecognizedEncoding" = "无法识别该文件的文本编码，可能不是纯文本文件。";
+
+/* Top Bar & Popover */
+"tooltip.syntax" = "切换当前文档语法高亮模式";
+"tooltip.open" = "打开文件 (⌘O)";
+"tooltip.save" = "保存文件 (⌘S)";
+"tooltip.settings" = "界面透明度与编辑器设置";
+
+/* Status Bar */
+"status.cursor" = "行 %d, 列 %d";
+"status.lines" = "%d 行";
+"status.chars" = "%d 字符";
+
+/* Settings Popover */
+"settings.title" = "外观与编辑器设置";
+"settings.darkMode" = "暗色模式 (Dark Mode)";
+"settings.opacity" = "窗口背景浓度";
+"settings.fontSize" = "字体大小";
+"settings.lineNumbers" = "显示行号";
+"settings.wordWrap" = "自动换行";
+"settings.autoPair" = "括号与引号自动配对";
+"settings.statusBar" = "显示底部状态栏";
+"settings.defaultAppsTitle" = "默认文件关联 & 空格预览";
+"settings.setDefaultMd" = "仅将 .md 设为默认打开";
+"settings.setDefaultAll" = "设为所有支持格式默认打开";
+"settings.defaultSuccess" = "已将 %d 项默认格式关联到 LiteMark";
+"settings.defaultPartial" = "已关联 %d 项（部分系统类型受限）";
+
+/* Save Panel & Alerts */
+"save.formatLabel" = "保存格式：";
+"fmt.markdown" = "Markdown (.md)";
+"fmt.plainText" = "纯文本 (.txt)";
+"fmt.html" = "HTML 网页 (.html)";
+"fmt.pdf" = "PDF 文档 (.pdf)";
+"fmt.rtf" = "RTF 富文本 (.rtf)";
+"fmt.ini" = "配置文件 (.ini)";
+"fmt.json" = "JSON (.json)";
+"fmt.yaml" = "YAML (.yaml)";
+
+"alert.unsaved.title" = "是否保存对“%@”的更改？";
+"alert.unsaved.message" = "如果不保存，您最近的修改将会丢失。";
+"alert.save" = "保存";
+"alert.dontSave" = "不保存";
+"alert.cancel" = "取消";
+
+/* Menus */
+"menu.about" = "关于 LiteMark";
+"menu.hide" = "隐藏 LiteMark";
+"menu.hideOthers" = "隐藏其他";
+"menu.showAll" = "显示全部";
+"menu.quit" = "退出 LiteMark";
+
+"menu.file" = "文件";
+"menu.file.new" = "新建窗口";
+"menu.file.open" = "打开…";
+"menu.file.close" = "关闭窗口";
+"menu.file.save" = "保存";
+"menu.file.saveAs" = "另存为…";
+
+"menu.edit" = "编辑";
+"menu.edit.undo" = "撤销";
+"menu.edit.redo" = "重做";
+"menu.edit.cut" = "剪切";
+"menu.edit.copy" = "拷贝";
+"menu.edit.paste" = "粘贴";
+"menu.edit.selectAll" = "全选";
+"menu.edit.find" = "查找…";
+
+"menu.view" = "视图";
+"menu.view.editorOnly" = "仅编辑模式";
+"menu.view.split" = "分栏预览模式";
+"menu.view.previewOnly" = "仅预览模式";
+"menu.view.zoomIn" = "放大字体";
+"menu.view.zoomOut" = "缩小字体";
+"menu.view.zoomReset" = "重置字体大小";
+"menu.view.toggleDark" = "切换暗色/浅色外观";
+"menu.view.language" = "界面语言 (Language)";
+"lang.system" = "跟随系统";
+
+"menu.window" = "窗口";
+"menu.window.minimize" = "最小化";
+"menu.window.zoom" = "缩放";
+"menu.window.bringAllToFront" = "前置全部窗口";
+
+/* Exporter Errors */
+"export.templateMissing" = "找不到内置渲染模板";
+"export.encodeFailed" = "内容编码失败";
+"export.htmlFailed" = "生成 HTML 失败";
+"export.pdfParseFailed" = "解析矢量 PDF 数据失败";
+"export.pdfContextFailed" = "创建目标 PDF 上下文失败";
