@@ -75,10 +75,19 @@ struct MarkdownPreviewView: NSViewRepresentable {
                 return
             }
 
-            if let url = Bundle.module.url(forResource: "markdown_renderer", withExtension: "html") {
+            if let url = Bundle.module.url(forResource: "markdown_renderer", withExtension: "html"),
+               var templateHTML = try? String(contentsOf: url, encoding: .utf8) {
                 pendingUpdate = (content, isDark, fontSize)
-                let accessURL = baseURL ?? url.deletingLastPathComponent()
-                webView?.loadFileURL(url, allowingReadAccessTo: accessURL)
+                if let baseURL = baseURL {
+                    let safeBase = baseURL.absoluteString
+                        .replacingOccurrences(of: "&", with: "&amp;")
+                        .replacingOccurrences(of: "\"", with: "&quot;")
+                    templateHTML = templateHTML.replacingOccurrences(
+                        of: "<head>",
+                        with: "<head>\n<base href=\"\(safeBase)\">"
+                    )
+                }
+                webView?.loadHTMLString(templateHTML, baseURL: baseURL)
             }
         }
 
