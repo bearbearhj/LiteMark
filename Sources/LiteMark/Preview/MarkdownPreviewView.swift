@@ -78,7 +78,7 @@ struct MarkdownPreviewView: NSViewRepresentable {
             if let url = Bundle.module.url(forResource: "markdown_renderer", withExtension: "html") {
                 pendingUpdate = (content, isDark, fontSize)
                 let accessURL = baseURL ?? url.deletingLastPathComponent()
-                webView?.loadFileURL(url, allowingReadAccessTo: accessURL.deletingLastPathComponent())
+                webView?.loadFileURL(url, allowingReadAccessTo: accessURL)
             }
         }
 
