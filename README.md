@@ -2,17 +2,19 @@
 
 <p align="center">
   <strong>轻量级 macOS 原生 Markdown 与多格式纯文本编辑器</strong><br>
-  <em>A lightweight, native macOS Markdown & plain-text editor inspired by CotEditor.</em>
+  <em>A lightweight, native macOS Markdown & plain-text editor with a translucent vibrancy UI.</em>
 </p>
 
 ---
 
 ## 中文介绍
 
-**LiteMark** 是一款专为 macOS 打造、使用 **Swift 6 + SwiftUI + AppKit + WebKit** 构建的轻量化原生文本与 Markdown 编辑器（应用体积仅约 2 MB，冷启动毫秒级）。它借鉴了 CotEditor 的极简半透明毛玻璃美学与单文档多窗口交互，同时原生内置了 Markdown 实时预览、Quick Look 空格键系统预览以及多格式文档导出能力。
+> 受到多款开源软件和文本代码编辑器的启发，做成了缩水版。此软件仅满足了自己的一些小要求，欢迎其他开发者 fork 本项目。
+
+**LiteMark** 是一款专为 macOS 打造、使用 **Swift 6 + SwiftUI + AppKit + WebKit** 构建的轻量化原生文本与 Markdown 编辑器（应用体积约 2 MB，冷启动毫秒级）。它采用极简半透明毛玻璃界面与单文档多窗口交互，同时原生内置了 Markdown 实时预览、Quick Look 空格键系统预览以及多格式文档导出能力。
 
 ### 核心特性
-- **CotEditor 风格暗色毛玻璃界面**：默认暗色外观，底层采用 `NSVisualEffectView` 毛玻璃材质，支持 **10% ~ 100%** 窗口背景浓度调节与暗色/浅色模式一键切换。
+- **暗色半透明毛玻璃界面**：默认暗色外观，底层采用 `NSVisualEffectView` 毛玻璃材质，支持 **10% ~ 100%** 窗口背景浓度调节与暗色/浅色模式一键切换。
 - **单文档多窗口形态**：支持任意缩放、系统原生窗口标签合并（Window Tabbing）、拖拽文件直接打开与未保存变更提醒。
 - **完善的 Markdown 支持**：
   - 实时语法着色、列表回车自动续写（`- ` / `1. ` / `- [ ] `）、括号与引号自动配对、行号边栏与 `⌘F` 原生查找替换。
@@ -37,14 +39,16 @@ chmod +x build_app.sh
 编译脚本会自动构建主程序与 Quick Look 扩展，并将 `LiteMark.app` 安装至 `/Applications/LiteMark.app` 同时刷新系统扩展注册。
 
 ### 致谢与自由软件协议
-- **致谢**：本项目在界面美学、半透明毛玻璃质感以及单文档多窗口交互设计上深受开源纯文本编辑器 **[CotEditor](https://coteditor.com/)** 的启发，谨向 CotEditor 项目及其所有开发者与贡献者致以诚挚感谢！
+- **致谢**：感谢开源社区众多优秀文本与代码编辑器项目提供的灵感与思路。
 - **版权协议**：LiteMark 是自由软件，基于 [MIT License](LICENSE) 开源发布，你可以自由使用、修改和分发本软件。
 
 ---
 
 ## English Introduction
 
-**LiteMark** is a lightweight, native macOS Markdown and plain-text editor built with **Swift 6, SwiftUI, AppKit, and WebKit** (~2 MB app bundle, instant launch). Inspired by CotEditor's clean translucent vibrancy UI and single-document multi-window workflow, LiteMark adds live GFM Markdown preview, a native macOS Quick Look extension, and multi-format export out of the box.
+> Inspired by several open-source projects and text/code editors, this is a stripped-down, lightweight build created simply to meet a few personal needs. Other developers are welcome to fork this project.
+
+**LiteMark** is a lightweight, native macOS Markdown and plain-text editor built with **Swift 6, SwiftUI, AppKit, and WebKit** (~2 MB app bundle, instant launch). It features a clean translucent vibrancy UI and a single-document multi-window workflow, with live GFM Markdown preview, a native macOS Quick Look extension, and multi-format export out of the box.
 
 ### Key Features
 - **Translucent Dark Vibrancy UI**: Dark mode by default using `NSVisualEffectView` with adjustable background opacity (**10% – 100%**) and instant dark/light theme toggling (`⌘⇧D`).
@@ -72,5 +76,5 @@ chmod +x build_app.sh
 This builds both `LiteMark.app` and `LiteMarkQuickLook.appex`, installs to `/Applications/LiteMark.app`, and registers the Quick Look extension automatically.
 
 ### Acknowledgments & License
-- **Acknowledgments**: LiteMark is deeply inspired by **[CotEditor](https://coteditor.com/)**, especially its clean translucent vibrancy aesthetic and single-document multi-window workflow. Sincere thanks to the CotEditor project, its creators, and all contributors.
+- **Acknowledgments**: Thanks to the open-source community and the many great text and code editors that inspired this project.
 - **License**: LiteMark is free software released under the [MIT License](LICENSE). You are free to use, modify, and distribute this software.
