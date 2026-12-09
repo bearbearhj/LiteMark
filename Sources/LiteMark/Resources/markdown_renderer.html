@@ -236,16 +236,26 @@
 
     text = escapeHtml(text);
 
+    function sanitizeUrl(rawUrl) {
+      const trimmed = rawUrl.replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+      if (trimmed.startsWith('javascript:') || trimmed.startsWith('vbscript:') || trimmed.startsWith('data:text/html')) {
+        return '#';
+      }
+      return rawUrl;
+    }
+
     // 图片 ![alt](url)
     text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, function(_, alt, url, title) {
+      const safeUrl = sanitizeUrl(url);
       const t = title ? ' title="' + title + '"' : '';
-      return '<img src="' + url + '" alt="' + alt + '"' + t + '>';
+      return '<img src="' + safeUrl + '" alt="' + alt + '"' + t + '>';
     });
 
     // 链接 [text](url)
     text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, function(_, label, url, title) {
+      const safeUrl = sanitizeUrl(url);
       const t = title ? ' title="' + title + '"' : '';
-      return '<a href="' + url + '"' + t + '>' + label + '</a>';
+      return '<a href="' + safeUrl + '"' + t + '>' + label + '</a>';
     });
 
     // 自动链接
