@@ -1,0 +1,108 @@
+/* Syntax Types */
+"syntax.markdown" = "Markdown";
+"syntax.plainText" = "Plain Text";
+"syntax.rtf" = "RTF Rich Text";
+"syntax.ini" = "INI / Config";
+"syntax.html" = "HTML / SVG";
+"syntax.json" = "JSON";
+"syntax.code" = "Code / Script";
+
+/* View Modes */
+"viewMode.editorOnly" = "Editor Only";
+"viewMode.split" = "Split Preview";
+"viewMode.previewOnly" = "Preview Only";
+
+/* Document & Errors */
+"doc.untitled.md" = "Untitled.md";
+"doc.untitled.txt" = "Untitled.txt";
+"doc.untitled.base" = "Untitled";
+"error.unrecognizedEncoding" = "Unable to recognize the file encoding. It may not be a plain-text file.";
+
+/* Top Bar & Popover */
+"tooltip.syntax" = "Switch syntax highlighting mode";
+"tooltip.open" = "Open File (⌘O)";
+"tooltip.save" = "Save File (⌘S)";
+"tooltip.settings" = "Appearance & Editor Settings";
+
+/* Status Bar */
+"status.cursor" = "Ln %d, Col %d";
+"status.lines" = "%d lines";
+"status.chars" = "%d chars";
+
+/* Settings Popover */
+"settings.title" = "Appearance & Editor";
+"settings.darkMode" = "Dark Mode";
+"settings.opacity" = "Background Opacity";
+"settings.fontSize" = "Font Size";
+"settings.lineNumbers" = "Show Line Numbers";
+"settings.wordWrap" = "Word Wrap";
+"settings.autoPair" = "Auto-pair Brackets & Quotes";
+"settings.statusBar" = "Show Status Bar";
+"settings.defaultAppsTitle" = "Default File Association & Quick Look";
+"settings.setDefaultMd" = "Set .md Default to LiteMark";
+"settings.setDefaultAll" = "Set All Supported Formats Default";
+"settings.defaultSuccess" = "Associated %d format(s) with LiteMark";
+"settings.defaultPartial" = "Associated %d format(s) (some system types restricted)";
+
+/* Save Panel & Alerts */
+"save.formatLabel" = "Format:";
+"fmt.markdown" = "Markdown (.md)";
+"fmt.plainText" = "Plain Text (.txt)";
+"fmt.html" = "HTML Webpage (.html)";
+"fmt.pdf" = "PDF Document (.pdf)";
+"fmt.rtf" = "RTF Rich Text (.rtf)";
+"fmt.ini" = "Config File (.ini)";
+"fmt.json" = "JSON (.json)";
+"fmt.yaml" = "YAML (.yaml)";
+
+"alert.unsaved.title" = "Do you want to save changes to \"%@\"?";
+"alert.unsaved.message" = "Your recent changes will be lost if you don't save them.";
+"alert.save" = "Save";
+"alert.dontSave" = "Don't Save";
+"alert.cancel" = "Cancel";
+
+/* Menus */
+"menu.about" = "About LiteMark";
+"menu.hide" = "Hide LiteMark";
+"menu.hideOthers" = "Hide Others";
+"menu.showAll" = "Show All";
+"menu.quit" = "Quit LiteMark";
+
+"menu.file" = "File";
+"menu.file.new" = "New Window";
+"menu.file.open" = "Open…";
+"menu.file.close" = "Close Window";
+"menu.file.save" = "Save";
+"menu.file.saveAs" = "Save As…";
+
+"menu.edit" = "Edit";
+"menu.edit.undo" = "Undo";
+"menu.edit.redo" = "Redo";
+"menu.edit.cut" = "Cut";
+"menu.edit.copy" = "Copy";
+"menu.edit.paste" = "Paste";
+"menu.edit.selectAll" = "Select All";
+"menu.edit.find" = "Find…";
+
+"menu.view" = "View";
+"menu.view.editorOnly" = "Editor Only";
+"menu.view.split" = "Split Preview";
+"menu.view.previewOnly" = "Preview Only";
+"menu.view.zoomIn" = "Increase Font Size";
+"menu.view.zoomOut" = "Decrease Font Size";
+"menu.view.zoomReset" = "Reset Font Size";
+"menu.view.toggleDark" = "Toggle Dark / Light Mode";
+"menu.view.language" = "Language";
+"lang.system" = "Follow System";
+
+"menu.window" = "Window";
+"menu.window.minimize" = "Minimize";
+"menu.window.zoom" = "Zoom";
+"menu.window.bringAllToFront" = "Bring All to Front";
+
+/* Exporter Errors */
+"export.templateMissing" = "Built-in renderer template not found";
+"export.encodeFailed" = "Failed to encode content";
+"export.htmlFailed" = "Failed to generate HTML";
+"export.pdfParseFailed" = "Failed to parse vector PDF data";
+"export.pdfContextFailed" = "Failed to create PDF context";
