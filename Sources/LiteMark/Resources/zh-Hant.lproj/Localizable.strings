@@ -33,6 +33,7 @@
 "settings.title" = "外觀與編輯器設定";
 "settings.darkMode" = "深色模式 (Dark Mode)";
 "settings.theme" = "氛圍主題";
+"settings.language" = "介面語言";
 "theme.deepSlate" = "經典灰";
 "theme.midnightBlue" = "深海藍";
 "theme.forestTeal" = "松林青";
