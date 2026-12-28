@@ -33,6 +33,7 @@
 "settings.title" = "Appearance & Editor";
 "settings.darkMode" = "Dark Mode";
 "settings.theme" = "Theme";
+"settings.language" = "Language";
 "theme.deepSlate" = "Gray";
 "theme.midnightBlue" = "Ocean";
 "theme.forestTeal" = "Forest";
