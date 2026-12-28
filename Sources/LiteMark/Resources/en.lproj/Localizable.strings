@@ -32,6 +32,11 @@
 /* Settings Popover */
 "settings.title" = "Appearance & Editor";
 "settings.darkMode" = "Dark Mode";
+"settings.theme" = "Theme";
+"theme.deepSlate" = "Gray";
+"theme.midnightBlue" = "Ocean";
+"theme.forestTeal" = "Forest";
+"theme.softViolet" = "Violet";
 "settings.opacity" = "Background Opacity";
 "settings.fontSize" = "Font Size";
 "settings.lineNumbers" = "Show Line Numbers";
