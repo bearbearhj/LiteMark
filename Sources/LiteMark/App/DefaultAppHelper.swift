@@ -63,8 +63,10 @@ enum DefaultAppHelper {
             task.arguments = ["-r"]
             try? task.run()
 
+            let finalCount = successCount
+            let finalErrors = failedDetails
             await MainActor.run {
-                completion(successCount, failedDetails)
+                completion(finalCount, finalErrors)
             }
         }
     }

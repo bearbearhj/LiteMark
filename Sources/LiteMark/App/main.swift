@@ -7,6 +7,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         EditorSettings.shared.applyAppearance()
         setupMainMenu()
 
+        NotificationCenter.default.addObserver(forName: L10n.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.setupMainMenu()
+            WindowManager.shared.refreshAllWindowTitles()
+        }
+
         // 处理命令行传入的文件路径
         let args = Array(CommandLine.arguments.dropFirst()).filter { !$0.hasPrefix("-") }
         let fileURLs = args.compactMap { path -> URL? in
