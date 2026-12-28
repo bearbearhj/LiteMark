@@ -10,10 +10,59 @@ final class LineNumberRulerView: NSRulerView {
         didSet { needsDisplay = true }
     }
 
+    private var dragStartLineRange: NSRange?
+
     init(scrollView: NSScrollView) {
         super.init(scrollView: scrollView, orientation: .verticalRuler)
-        self.ruleThickness = 42
+        self.ruleThickness = 40
         self.clientView = scrollView.documentView
+    }
+
+    func updateThicknessIfNeeded() {
+        guard let textView = self.clientView as? NSTextView else { return }
+        let lineCount = max(1, textView.string.components(separatedBy: "\n").count)
+        let digits = max(2, String(lineCount).count)
+        let targetWidth = max(38, CGFloat(digits) * 8.5 + 18)
+        if abs(ruleThickness - targetWidth) > 0.5 {
+            ruleThickness = targetWidth
+        }
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        guard let textView = self.clientView as? NSTextView else { return }
+        if let lineRange = lineRange(at: event) {
+            dragStartLineRange = lineRange
+            textView.setSelectedRange(lineRange)
+            textView.window?.makeFirstResponder(textView)
+            needsDisplay = true
+        }
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let textView = self.clientView as? NSTextView,
+              let startRange = dragStartLineRange,
+              let currentRange = lineRange(at: event) else { return }
+        let unionRange = NSUnionRange(startRange, currentRange)
+        textView.setSelectedRange(unionRange)
+        needsDisplay = true
+    }
+
+    private func lineRange(at event: NSEvent) -> NSRange? {
+        guard let textView = self.clientView as? NSTextView,
+              let layoutManager = textView.layoutManager,
+              let textContainer = textView.textContainer else { return nil }
+        let localPoint = convert(event.locationInWindow, from: nil)
+        let pointInTextView = textView.convert(NSPoint(x: textView.textContainerInset.width + 2, y: localPoint.y), from: self)
+        let clampedY = max(0, pointInTextView.y - textView.textContainerInset.height)
+        let glyphIndex = layoutManager.glyphIndex(
+            for: NSPoint(x: 0, y: clampedY),
+            in: textContainer,
+            fractionOfDistanceThroughGlyph: nil
+        )
+        let charIndex = layoutManager.characterIndexForGlyph(at: glyphIndex)
+        let nsString = textView.string as NSString
+        guard charIndex <= nsString.length else { return nil }
+        return nsString.lineRange(for: NSRange(location: min(charIndex, max(0, nsString.length - 1)), length: 0))
     }
 
     required init(coder: NSCoder) {
@@ -276,6 +325,7 @@ struct CodeEditorView: NSViewRepresentable {
         let ruler = LineNumberRulerView(scrollView: scrollView)
         ruler.fontSize = CGFloat(settings.fontSize)
         ruler.isDarkMode = settings.isDarkMode
+        ruler.updateThicknessIfNeeded()
         scrollView.verticalRulerView = ruler
         scrollView.hasVerticalRuler = settings.showLineNumbers
         scrollView.rulersVisible = settings.showLineNumbers
@@ -319,6 +369,7 @@ struct CodeEditorView: NSViewRepresentable {
         if let ruler = context.coordinator.ruler {
             ruler.fontSize = CGFloat(settings.fontSize)
             ruler.isDarkMode = settings.isDarkMode
+            ruler.updateThicknessIfNeeded()
         }
 
         // 外部变更内容时同步（IME 组合输入期间绝对不打断）
@@ -391,6 +442,7 @@ struct CodeEditorView: NSViewRepresentable {
             parent.document.markDirty(true)
             isEditingFromUser = false
 
+            ruler?.updateThicknessIfNeeded()
             ruler?.needsDisplay = true
             updateCursorPosition(textView)
 
@@ -412,7 +464,8 @@ struct CodeEditorView: NSViewRepresentable {
                     SyntaxHighlighter.highlight(textStorage: storage, syntax: syntax, fontSize: fontSize, isDark: isDark)
                     textView.undoManager?.enableUndoRegistration()
                 }
-                ruler?.needsDisplay = true
+                ruler?.updateThicknessIfNeeded()
+            ruler?.needsDisplay = true
             }
             highlightWorkItem = item
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08, execute: item)
@@ -421,6 +474,7 @@ struct CodeEditorView: NSViewRepresentable {
         func textViewDidChangeSelection(_ notification: Notification) {
             guard let textView = textView else { return }
             updateCursorPosition(textView)
+            ruler?.updateThicknessIfNeeded()
             ruler?.needsDisplay = true
         }
 
