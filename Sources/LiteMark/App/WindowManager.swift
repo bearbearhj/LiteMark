@@ -252,7 +252,7 @@ final class WindowManager: NSObject {
         }
 
         let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 340, height: 550),
+            contentRect: NSRect(x: 0, y: 0, width: 460, height: 390),
             styleMask: [.titled, .closable, .fullSizeContentView],
             backing: .buffered,
             defer: false

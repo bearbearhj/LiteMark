@@ -1,46 +1,85 @@
 import AppKit
 import UniformTypeIdentifiers
 
-/// 默认应用关联助手（使用 macOS 12+ 原生 NSWorkspace API）
-enum DefaultAppHelper {
-    enum FormatGroup {
-        case markdownOnly
-        case allSupportedText
+/// 8 种常用支持格式定义（支持真实系统级默认应用检测与设置）
+enum SupportedFileFormat: String, CaseIterable, Identifiable {
+    case markdown = "Markdown (.md)"
+    case plainText = "TXT (.txt)"
+    case ini = "INI / Conf (.ini)"
+    case yaml = "YAML (.yaml)"
+    case json = "JSON (.json)"
+    case html = "HTML (.html)"
+    case xml = "XML (.xml)"
+    case script = "Script (.sh/.py)"
 
-        var extensions: [String] {
-            switch self {
-            case .markdownOnly:
-                return ["md", "markdown", "mdown", "mkd"]
-            case .allSupportedText:
-                return [
-                    "md", "markdown", "mdown", "mkd",
-                    "txt", "log", "ini", "conf", "cfg", "toml", "env",
-                    "json", "yaml", "yml", "xml", "sh"
-                ]
-            }
+    var id: String { rawValue }
+
+    var extensions: [String] {
+        switch self {
+        case .markdown: return ["md", "markdown", "mdown", "mkd"]
+        case .plainText: return ["txt", "text", "log"]
+        case .ini: return ["ini", "conf", "cfg", "toml", "env"]
+        case .yaml: return ["yaml", "yml"]
+        case .json: return ["json", "jsonc"]
+        case .html: return ["html", "htm"]
+        case .xml: return ["xml", "plist"]
+        case .script: return ["sh", "zsh", "bash", "py", "js"]
         }
     }
 
-    static func setLiteMarkAsDefault(for group: FormatGroup, completion: @escaping (Int, [String]) -> Void) {
-        let appURL = Bundle.main.bundleURL
-        var targetTypes: [UTType] = []
-        var seenIdentifiers = Set<String>()
+    var primaryUTTypes: [UTType] {
+        var types: [UTType] = []
+        var seen = Set<String>()
 
-        // 先加入明确声明的 UTI
-        let explicitIDs: [String] = (group == .markdownOnly)
-            ? ["net.daringfireball.markdown"]
-            : ["net.daringfireball.markdown", "com.local.litemark.ini", "public.plain-text", "public.json", "public.yaml"]
-
-        for id in explicitIDs {
-            if let ut = UTType(id), seenIdentifiers.insert(ut.identifier).inserted {
-                targetTypes.append(ut)
-            }
+        let explicitIDs: [String]
+        switch self {
+        case .markdown: explicitIDs = ["net.daringfireball.markdown"]
+        case .plainText: explicitIDs = ["public.plain-text"]
+        case .ini: explicitIDs = ["com.local.litemark.ini"]
+        case .yaml: explicitIDs = ["public.yaml"]
+        case .json: explicitIDs = ["public.json"]
+        case .html: explicitIDs = ["public.html"]
+        case .xml: explicitIDs = ["public.xml"]
+        case .script: explicitIDs = ["public.shell-script", "public.python-script", "com.netscape.javascript-source"]
         }
 
-        // 再按扩展名解析系统当前识别的 UTType（包括动态 UTI）
-        for ext in group.extensions {
-            if let ut = UTType(filenameExtension: ext), seenIdentifiers.insert(ut.identifier).inserted {
-                targetTypes.append(ut)
+        for id in explicitIDs {
+            if let ut = UTType(id), seen.insert(ut.identifier).inserted {
+                types.append(ut)
+            }
+        }
+        for ext in extensions {
+            if let ut = UTType(filenameExtension: ext), seen.insert(ut.identifier).inserted {
+                types.append(ut)
+            }
+        }
+        return types
+    }
+
+    /// 真实查询 macOS Launch Services 当前默认打开应用是否为 LiteMark
+    var isSystemDefaultToLiteMark: Bool {
+        let myAppURL = Bundle.main.bundleURL.standardizedFileURL
+        guard let firstExt = extensions.first,
+              let ut = primaryUTTypes.first ?? UTType(filenameExtension: firstExt),
+              let defaultApp = NSWorkspace.shared.urlForApplication(toOpen: ut)?.standardizedFileURL else {
+            return false
+        }
+        return defaultApp == myAppURL
+    }
+}
+
+/// 默认应用关联助手（使用 macOS 12+ 原生 NSWorkspace API）
+enum DefaultAppHelper {
+    static func applyDefaultFormats(_ formats: [SupportedFileFormat], completion: @escaping (Int, [String]) -> Void) {
+        let appURL = Bundle.main.bundleURL
+        var targetTypes: [UTType] = []
+        var seen = Set<String>()
+
+        for fmt in formats {
+            for ut in fmt.primaryUTTypes {
+                if seen.insert(ut.identifier).inserted {
+                    targetTypes.append(ut)
+                }
             }
         }
 
