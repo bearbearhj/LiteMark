@@ -31,6 +31,10 @@
 
 /* Settings Popover */
 "settings.title" = "外观与编辑器设置";
+"settings.tab.appearance" = "外观";
+"settings.tab.editor" = "编辑器";
+"settings.tab.associations" = "文件关联";
+"settings.tab.about" = "关于";
 "settings.darkMode" = "暗色模式 (Dark Mode)";
 "settings.theme" = "氛围主题";
 "settings.language" = "界面语言";
@@ -46,7 +50,8 @@
 "settings.statusBar" = "显示底部状态栏";
 "settings.defaultAppsTitle" = "默认文件关联 & 空格预览";
 "settings.setDefaultMd" = "仅将 .md 设为默认打开";
-"settings.setDefaultAll" = "设为所有支持格式默认打开";
+"settings.applySelected" = "应用所选格式";
+"settings.setDefaultAll" = "设置所有默认";
 "settings.defaultSuccess" = "已将 %d 项默认格式关联到 LiteMark";
 "settings.defaultPartial" = "已关联 %d 项（部分系统类型受限）";
 
