@@ -21,7 +21,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         window.backgroundColor = .clear
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .visible
-        window.isMovableByWindowBackground = false
+        window.isMovableByWindowBackground = true
         window.tabbingMode = .preferred
         window.center()
 
@@ -38,6 +38,9 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
             },
             onOpen: { [weak manager] in
                 manager?.openFilePanel()
+            },
+            onOpenSettings: { [weak manager] in
+                manager?.openSettingsWindow()
             }
         )
         window.contentView = NSHostingView(rootView: rootView)
@@ -239,6 +242,33 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
 final class WindowManager: NSObject {
     static let shared = WindowManager()
     private var controllers: [DocumentWindowController] = []
+    private var settingsWindow: NSWindow?
+
+    func openSettingsWindow() {
+        if let win = settingsWindow {
+            win.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        let win = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 340, height: 480),
+            styleMask: [.titled, .closable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        win.isOpaque = false
+        win.backgroundColor = .clear
+        win.titlebarAppearsTransparent = true
+        win.titleVisibility = .hidden
+        win.isMovableByWindowBackground = true
+        win.isReleasedWhenClosed = false
+        win.contentView = NSHostingView(rootView: SettingsWindowView())
+        win.center()
+        win.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        self.settingsWindow = win
+    }
 
     var activeController: DocumentWindowController? {
         if let keyWindow = NSApp.keyWindow {
