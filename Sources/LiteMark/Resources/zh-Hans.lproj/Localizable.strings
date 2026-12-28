@@ -32,6 +32,11 @@
 /* Settings Popover */
 "settings.title" = "外观与编辑器设置";
 "settings.darkMode" = "暗色模式 (Dark Mode)";
+"settings.theme" = "氛围主题";
+"theme.deepSlate" = "经典灰";
+"theme.midnightBlue" = "深海蓝";
+"theme.forestTeal" = "松林青";
+"theme.softViolet" = "微光紫";
 "settings.opacity" = "窗口背景浓度";
 "settings.fontSize" = "字体大小";
 "settings.lineNumbers" = "显示行号";
