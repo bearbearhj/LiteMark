@@ -31,6 +31,10 @@
 
 /* Settings Popover */
 "settings.title" = "Appearance & Editor";
+"settings.tab.appearance" = "Appearance";
+"settings.tab.editor" = "Editor";
+"settings.tab.associations" = "Associations";
+"settings.tab.about" = "About";
 "settings.darkMode" = "Dark Mode";
 "settings.theme" = "Theme";
 "settings.language" = "Language";
@@ -46,7 +50,8 @@
 "settings.statusBar" = "Show Status Bar";
 "settings.defaultAppsTitle" = "Default File Association & Quick Look";
 "settings.setDefaultMd" = "Set .md Default to LiteMark";
-"settings.setDefaultAll" = "Set All Supported Formats Default";
+"settings.applySelected" = "Apply Selected";
+"settings.setDefaultAll" = "Set All as Default";
 "settings.defaultSuccess" = "Associated %d format(s) with LiteMark";
 "settings.defaultPartial" = "Associated %d format(s) (some system types restricted)";
 
