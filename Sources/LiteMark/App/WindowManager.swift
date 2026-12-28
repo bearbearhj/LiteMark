@@ -299,7 +299,7 @@ final class WindowManager: NSObject {
                     first.docState.encodingName = loaded.encodingName
                     first.docState.rtfPreviewHTML = loaded.rtfHTML
                     first.docState.syntaxType = FileSyntaxType.detect(from: url)
-                    first.docState.viewMode = (first.docState.syntaxType == .markdown || first.docState.syntaxType == .rtf) ? .split : .editorOnly
+                    first.docState.viewMode = (first.docState.syntaxType == .markdown || first.docState.syntaxType == .rtf) ? .previewOnly : .editorOnly
                     first.docState.content = loaded.content
                     first.docState.markDirty(false)
                     first.window?.representedURL = url
