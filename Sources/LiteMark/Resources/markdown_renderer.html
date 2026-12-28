@@ -302,6 +302,7 @@
       // 围栏代码块
       const fenceMatch = line.match(/^```([A-Za-z0-9_+-]*)\s*$/);
       if (fenceMatch) {
+        const startLine = i;
         const lang = fenceMatch[1] || '';
         const codeLines = [];
         i++;
@@ -339,6 +340,7 @@
 
       // GFM 表格
       if (i + 1 < lines.length && line.includes('|') && isTableSeparator(lines[i + 1])) {
+        const startLine = i;
         const headers = splitTableRow(line);
         const alignCells = splitTableRow(lines[i + 1]);
         const aligns = alignCells.map(c => {
@@ -370,6 +372,7 @@
 
       // 引用块
       if (/^>\s?/.test(line)) {
+        const startLine = i;
         const quoteLines = [];
         while (i < lines.length && /^>\s?/.test(lines[i])) {
           quoteLines.push(lines[i].replace(/^>\s?/, ''));
@@ -381,6 +384,7 @@
 
       // 列表（无序 / 有序 / 任务框）
       if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        const startLine = i;
         const isOrdered = /^\s*\d+\./.test(line);
         const tag = isOrdered ? 'ol' : 'ul';
         let html = '<' + tag + '>';
@@ -402,6 +406,7 @@
       }
 
       // 段落
+      const startLine = i;
       const paraLines = [];
       while (
         i < lines.length &&
