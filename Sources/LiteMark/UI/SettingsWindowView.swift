@@ -51,6 +51,41 @@ struct SettingsWindowView: View {
                             .toggleStyle(.switch)
                             .controlSize(.small)
 
+                        // 界面语言切换（跟随系统 / EN / 简中 / 繁中）
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(L10n.tr("settings.language"))
+                            HStack(spacing: 6) {
+                                ForEach(AppLanguage.allCases) { lang in
+                                    let isSelected = l10n.currentLanguage == lang
+                                    let shortTitle: String = {
+                                        switch lang {
+                                        case .system: return L10n.tr("lang.system")
+                                        case .en: return "EN"
+                                        case .zhHans: return "简中"
+                                        case .zhHant: return "繁中"
+                                        }
+                                    }()
+                                    Button {
+                                        l10n.currentLanguage = lang
+                                    } label: {
+                                        Text(shortTitle)
+                                            .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
+                                            .lineLimit(1)
+                                            .minimumScaleFactor(0.85)
+                                            .padding(.horizontal, 9)
+                                            .padding(.vertical, 4)
+                                            .background(Color.white.opacity(isSelected ? 0.16 : 0.05))
+                                            .clipShape(Capsule())
+                                            .overlay(
+                                                Capsule()
+                                                    .stroke(isSelected ? Color(red: 0.35, green: 0.72, blue: 1.0) : Color.white.opacity(0.12), lineWidth: 1)
+                                            )
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+
                         // 氛围主题色板选择
                         VStack(alignment: .leading, spacing: 6) {
                             Text(L10n.tr("settings.theme"))
@@ -66,6 +101,8 @@ struct SettingsWindowView: View {
                                                 .frame(width: 8, height: 8)
                                             Text(p.localizedName)
                                                 .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
+                                                .lineLimit(1)
+                                                .minimumScaleFactor(0.85)
                                         }
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 4)
