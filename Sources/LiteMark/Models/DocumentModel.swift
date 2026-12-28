@@ -92,6 +92,82 @@ enum EditorViewMode: String, CaseIterable, Identifiable {
     }
 }
 
+/// 编辑器氛围主题色板
+enum ThemePalette: String, CaseIterable, Identifiable {
+    case deepSlate = "deepSlate"
+    case midnightBlue = "midnightBlue"
+    case forestTeal = "forestTeal"
+    case softViolet = "softViolet"
+
+    var id: String { rawValue }
+
+    var localizedName: String {
+        switch self {
+        case .deepSlate: return L10n.tr("theme.deepSlate")
+        case .midnightBlue: return L10n.tr("theme.midnightBlue")
+        case .forestTeal: return L10n.tr("theme.forestTeal")
+        case .softViolet: return L10n.tr("theme.softViolet")
+        }
+    }
+
+    var gradientColors: [Color] {
+        switch self {
+        case .deepSlate:
+            // 默认：纯正中性深灰，无蓝紫倾向
+            return [
+                Color(white: 0.11),
+                Color(white: 0.13),
+                Color(white: 0.10)
+            ]
+        case .midnightBlue:
+            return [
+                Color(red: 0.06, green: 0.09, blue: 0.15),
+                Color(red: 0.07, green: 0.11, blue: 0.18),
+                Color(red: 0.05, green: 0.10, blue: 0.16)
+            ]
+        case .forestTeal:
+            return [
+                Color(red: 0.06, green: 0.11, blue: 0.12),
+                Color(red: 0.07, green: 0.13, blue: 0.14),
+                Color(red: 0.05, green: 0.10, blue: 0.12)
+            ]
+        case .softViolet:
+            return [
+                Color(red: 0.09, green: 0.09, blue: 0.15),
+                Color(red: 0.11, green: 0.10, blue: 0.19),
+                Color(red: 0.08, green: 0.12, blue: 0.17)
+            ]
+        }
+    }
+
+    var primaryGlow: Color {
+        switch self {
+        case .deepSlate: return Color.white.opacity(0.06)
+        case .midnightBlue: return Color(red: 0.18, green: 0.48, blue: 0.90).opacity(0.18)
+        case .forestTeal: return Color(red: 0.14, green: 0.65, blue: 0.58).opacity(0.16)
+        case .softViolet: return Color(red: 0.35, green: 0.25, blue: 0.85).opacity(0.16)
+        }
+    }
+
+    var secondaryGlow: Color {
+        switch self {
+        case .deepSlate: return Color.white.opacity(0.04)
+        case .midnightBlue: return Color(red: 0.12, green: 0.65, blue: 0.75).opacity(0.14)
+        case .forestTeal: return Color(red: 0.20, green: 0.50, blue: 0.70).opacity(0.14)
+        case .softViolet: return Color(red: 0.12, green: 0.72, blue: 0.68).opacity(0.14)
+        }
+    }
+
+    var previewDot: Color {
+        switch self {
+        case .deepSlate: return Color(white: 0.55)
+        case .midnightBlue: return Color(red: 0.25, green: 0.60, blue: 0.95)
+        case .forestTeal: return Color(red: 0.20, green: 0.76, blue: 0.66)
+        case .softViolet: return Color(red: 0.55, green: 0.45, blue: 0.92)
+        }
+    }
+}
+
 /// 全局持久化设置
 final class EditorSettings: ObservableObject {
     static let shared = EditorSettings()
@@ -101,6 +177,16 @@ final class EditorSettings: ObservableObject {
             applyAppearance()
             objectWillChange.send()
         }
+    }
+    @AppStorage("themePalette") var themePaletteRaw: String = ThemePalette.deepSlate.rawValue {
+        didSet {
+            objectWillChange.send()
+        }
+    }
+
+    var themePalette: ThemePalette {
+        get { ThemePalette(rawValue: themePaletteRaw) ?? .deepSlate }
+        set { themePaletteRaw = newValue.rawValue }
     }
     @AppStorage("windowOpacity") var windowOpacity: Double = 0.86
     @AppStorage("fontSize") var fontSize: Double = 14.0
