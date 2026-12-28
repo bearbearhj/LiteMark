@@ -14,6 +14,9 @@ let package = Package(
         .executableTarget(
             name: "LiteMark",
             path: "Sources/LiteMark",
+            exclude: [
+                "Resources/AppIcon.icns"
+            ],
             resources: [
                 .process("Resources")
             ],

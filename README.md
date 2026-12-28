@@ -5,6 +5,14 @@
   <em>A lightweight, native macOS Markdown & plain-text editor with a translucent vibrancy UI.</em>
 </p>
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/preview.jpg" width="300" alt="Preview Mode"/><br><sub>仅预览模式 / Preview Only</sub></td>
+    <td align="center"><img src="docs/screenshots/split.jpg" width="300" alt="Split Mode"/><br><sub>分栏编辑与预览 / Split View</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.jpg" width="135" alt="Settings Window"/><br><sub>独立设置窗口 / Settings</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 中文介绍

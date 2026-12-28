@@ -21,6 +21,7 @@ rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$PLUGINS_DIR"
 
 cp "$EXECUTABLE" "$MACOS_DIR/LiteMark"
+strip -x "$MACOS_DIR/LiteMark" 2>/dev/null || true
 chmod +x "$MACOS_DIR/LiteMark"
 
 if [ -d "$BUNDLE_RES" ]; then
