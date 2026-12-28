@@ -70,8 +70,8 @@ enum FileSyntaxType: String, CaseIterable, Identifiable {
 /// 编辑器视图模式
 enum EditorViewMode: String, CaseIterable, Identifiable {
     case editorOnly
-    case split
     case previewOnly
+    case split
 
     var id: String { rawValue }
 
@@ -148,7 +148,7 @@ final class DocumentState: ObservableObject, Identifiable {
             }
         }
     }
-    @Published var viewMode: EditorViewMode = .split
+    @Published var viewMode: EditorViewMode = .previewOnly
     @Published var cursorLine: Int = 1
     @Published var cursorColumn: Int = 1
     @Published var encodingName: String = "UTF-8"
@@ -162,8 +162,8 @@ final class DocumentState: ObservableObject, Identifiable {
         self.content = content
         let detected = FileSyntaxType.detect(from: fileURL)
         self.syntaxType = detected
-        // Markdown 与 RTF 默认分栏预览，其他纯文本格式默认仅编辑
-        self.viewMode = (detected == .markdown || detected == .rtf) ? .split : .editorOnly
+        // Markdown 与 RTF 默认仅预览，其他纯文本格式默认仅编辑
+        self.viewMode = (detected == .markdown || detected == .rtf) ? .previewOnly : .editorOnly
         updateTitle()
     }
 
